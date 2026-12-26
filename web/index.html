@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <base href="$FLUTTER_BASE_HREF">
+
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
+  <meta name="description"
+    content="Youssef Borcheni — Video Editor &amp; Colorist. I make videos move. Immersive 3D portfolio showcasing commercials, color grading, social media content, and documentaries.">
+  <meta name="theme-color" content="#080808">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noarchive">
+  <meta http-equiv="X-Content-Type-Options" content="nosniff">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' 'wasm-unsafe-eval' https://www.gstatic.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob:; media-src 'self' blob:; connect-src 'self' https://www.gstatic.com https://fonts.googleapis.com https://fonts.gstatic.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Youssef Borcheni — Video Editor &amp; Colorist">
+  <meta property="og:description"
+    content="I make videos move. Post-production, rhythm, emotion, and cinematic color grading.">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts: Editorial Display + Body + Mono Timecode -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Local Three.js (offline-safe, zero CDN failure) -->
+  <script src="vendor/three.min.js" defer></script>
+  <!-- Interactive 3D Hero Scene Engine -->
+  <script src="js/hero_3d.js" defer></script>
+
+  <title>YOUSSEF BORCHENI — Video Editor &amp; Colorist</title>
+  <style>
+    html,
+    body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      background-color: #080808;
+      color: #F2F0EA;
+      overflow: hidden;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+    }
+
+    video {
+      -webkit-user-select: none;
+      user-select: none;
+      -webkit-touch-callout: none;
+    }
+
+    video::-internal-media-controls-download-button {
+      display: none !important;
+    }
+
+    video::-webkit-media-controls-enclosure {
+      overflow: hidden;
+    }
+
+    video::-webkit-media-controls-panel {
+      width: calc(100% + 30px);
+    }
+
+    /* Subtle custom scrollbar inside Flutter web canvas fallback */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+
+    ::-webkit-scrollbar-track {
+      background: #080808;
+    }
+
+    ::-webkit-scrollbar-thumb {
+      background: #2A2A2A;
+    }
+
+    ::-webkit-scrollbar-thumb:hover {
+      background: #C6FF3D;
+    }
+
+    /* Minimal editorial preloader */
+    #yb-loader {
+      position: fixed;
+      inset: 0;
+      background: #080808;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    #yb-loader.hidden {
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .yb-loader-mark {
+      font-family: 'Syne', 'Space Grotesk', sans-serif;
+      font-weight: 800;
+      font-size: clamp(20px, 3vw, 32px);
+      letter-spacing: 0.22em;
+      color: #F2F0EA;
+      margin-bottom: 18px;
+    }
+
+    .yb-loader-bar-wrap {
+      width: 180px;
+      height: 1px;
+      background: #2A2A2A;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .yb-loader-bar {
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 40%;
+      background: #C6FF3D;
+      animation: ybSlide 1.2s ease-in-out infinite;
+    }
+
+    .yb-loader-tc {
+      margin-top: 14px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 10px;
+      letter-spacing: 0.24em;
+      color: #6B6B68;
+    }
+
+    @keyframes ybSlide {
+      0% {
+        transform: translateX(-100%);
+      }
+
+      50% {
+        transform: translateX(150%);
+      }
+
+      100% {
+        transform: translateX(300%);
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <div id="yb-loader">
+    <div class="yb-loader-mark">YB<span style="color:#C6FF3D">.</span>STUDIO</div>
+    <div class="yb-loader-bar-wrap">
+      <div class="yb-loader-bar"></div>
+    </div>
+    <div class="yb-loader-tc">TIMELINE INIT // 00:00:00:00</div>
+  </div>
+
+  <script>
+    // Prevent right-click "Save video as..." and drag-to-download on all video elements
+    document.addEventListener('contextmenu', function (e) {
+      if (e.target && e.target.tagName === 'VIDEO') {
+        e.preventDefault();
+      }
+    }, true);
+    document.addEventListener('dragstart', function (e) {
+      if (e.target && e.target.tagName === 'VIDEO') {
+        e.preventDefault();
+      }
+    }, true);
+
+    window.addEventListener('flutter-first-frame', function () {
+      const loader = document.getElementById('yb-loader');
+      if (loader) {
+        loader.classList.add('hidden');
+        setTimeout(() => loader.remove(), 650);
+      }
+    });
+    // Safety fallback in case event already fired
+    setTimeout(() => {
+      const loader = document.getElementById('yb-loader');
+      if (loader) {
+        loader.classList.add('hidden');
+        setTimeout(() => loader.remove(), 650);
+      }
+    }, 6000);
+  </script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+
+</html>

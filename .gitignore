@@ -1,0 +1,21 @@
+# Flutter / Dart build, cache & machine-specific generated files
+.dart_tool/
+.packages
+.pub-cache/
+.pub/
+.flutter-plugins
+.flutter-plugins-dependencies
+.metadata
+build/
+coverage/
+*.log
+*.iml
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+.env
+.env.*
+*.pem
+*.key
+*.keystore
