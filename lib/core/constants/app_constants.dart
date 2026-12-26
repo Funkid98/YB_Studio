@@ -6,7 +6,7 @@ class AppConstants {
 
   static const String brandMark = 'YB.';
   static const String ownerName = 'YOUSSEF BORCHENI';
-  static const String roleTitle = 'VIDEO EDITOR / COLORIST';
+  static const String roleTitle = 'VIDEO EDITOR';
   static const String heroHeadline = 'I MAKE\nVIDEOS\nMOVE.';
   static const String heroSubline =
       'Rhythm. Precision. Color. Post-production crafted to hold attention from frame one.';
@@ -14,16 +14,65 @@ class AppConstants {
 
   // Assembled at runtime (reduces naive regex harvesting by spam bots)
   static String get email => String.fromCharCodes(const [
-        121, 111, 117, 115, 115, 101, 102, 98, 111, 114, 99, 104, 101, 110,
-        105, 57, 56, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109,
+        121,
+        111,
+        117,
+        115,
+        115,
+        101,
+        102,
+        98,
+        111,
+        114,
+        99,
+        104,
+        101,
+        110,
+        105,
+        57,
+        56,
+        64,
+        103,
+        109,
+        97,
+        105,
+        108,
+        46,
+        99,
+        111,
+        109,
       ]);
 
   static String get whatsappDisplay => String.fromCharCodes(const [
-        43, 50, 49, 54, 32, 57, 51, 32, 51, 53, 53, 32, 50, 52, 54,
+        43,
+        50,
+        49,
+        54,
+        32,
+        57,
+        51,
+        32,
+        51,
+        53,
+        53,
+        32,
+        50,
+        52,
+        54,
       ]);
 
   static String get _whatsappDigits => String.fromCharCodes(const [
-        50, 49, 54, 57, 51, 51, 53, 53, 50, 52, 54,
+        50,
+        49,
+        54,
+        57,
+        51,
+        51,
+        53,
+        53,
+        50,
+        52,
+        54,
       ]);
 
   static String get mailtoUrl => 'mailto:$email';
@@ -52,10 +101,14 @@ class AppConstants {
 
   // Editable social placeholders — replace URLs with real profiles
   static const List<SocialLink> socials = [
-    SocialLink(label: 'INSTAGRAM', url: 'https://instagram.com/', placeholder: '@your_instagram'),
-    SocialLink(label: 'YOUTUBE', url: 'https://youtube.com/', placeholder: '@your_youtube'),
-    SocialLink(label: 'LINKEDIN', url: 'https://linkedin.com/', placeholder: '/in/youssef-borcheni'),
-    SocialLink(label: 'BEHANCE', url: 'https://behance.net/', placeholder: '/youssef_borcheni'),
+    SocialLink(
+        label: 'INSTAGRAM',
+        url: 'https://www.instagram.com/youssefborchani98/',
+        placeholder: '@youssefborcheni98'),
+    SocialLink(
+        label: 'LINKEDIN',
+        url: 'https://www.linkedin.com/in/youssef-borcheni98/',
+        placeholder: 'youssef-borcheni98'),
   ];
 }
 
