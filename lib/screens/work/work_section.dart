@@ -5,6 +5,7 @@ import '../../core/utilities/responsive.dart';
 import '../../data/projects_data.dart';
 import '../../models/project_model.dart';
 import '../../widgets/common/before_after_slider.dart';
+import '../../widgets/common/resolve_node_palette.dart';
 import '../../widgets/common/section_header.dart';
 
 /// Portfolio Showcase: Category filters (Commercials, Color Grading, Social Media,
@@ -26,6 +27,7 @@ class WorkSection extends StatefulWidget {
 class _WorkSectionState extends State<WorkSection> {
   ProjectCategory? _selectedCategory; // null = ALL
   int _activeComparisonIndex = 0;
+  ResolveGradeState _gradeState = ResolveGradeState.neutral;
 
   @override
   Widget build(BuildContext context) {
@@ -49,12 +51,12 @@ class _WorkSectionState extends State<WorkSection> {
             children: [
               SectionHeader(
                 index: '01',
-                eyebrow: 'SELECTED WORK',
+                eyebrow: 'MEDIA POOL // SELECTED WORK',
                 title: 'EDITS BUILT\nFOR IMPACT.',
                 description:
-                    'Commercial cuts, color grading transformations, vertical short-form edits, and documentary slots — organized by craft.',
+                    'Commercial cuts, color grading transformations, vertical short-form edits, and documentary cuts — organized by craft.',
                 trailing: Text(
-                  '${filtered.length.toString().padLeft(2, '0')} / ${portfolioProjects.length.toString().padLeft(2, '0')} PROJECTS',
+                  '${filtered.length.toString().padLeft(2, '0')} / ${portfolioProjects.length.toString().padLeft(2, '0')} CLIPS',
                   style: const TextStyle(
                     fontFamily: AppTheme.monoFont,
                     fontSize: 11,
@@ -174,12 +176,23 @@ class _WorkSectionState extends State<WorkSection> {
       children: [
         const SectionHeader(
           index: '02',
-          eyebrow: 'COLOR LAB',
+          eyebrow: 'COLOR PAGE // NODE LAB',
           title: 'FROM RAW\nTO CINEMA.',
           description:
               'Drag the wipe handle across real footage to inspect how exposure recovery, contrast shaping, and split-toning define the final emotional mood.',
         ),
-        const SizedBox(height: 32),
+        const SizedBox(height: 28),
+
+        // Signature DaVinci Resolve Lift / Gamma / Gain visual indicator
+        const _ResolveColorWheelsRow(),
+        const SizedBox(height: 18),
+
+        // Interactive 4-node palette matching Youssef's real Resolve node tree!
+        ResolveNodePalette(
+          state: _gradeState,
+          onChanged: (next) => setState(() => _gradeState = next),
+        ),
+        const SizedBox(height: 24),
 
         // Selector for comparison frames
         Wrap(
@@ -234,6 +247,7 @@ class _WorkSectionState extends State<WorkSection> {
       beforeLabel: activeComp.beforeLabel ?? 'RAW LOG',
       afterLabel: activeComp.afterLabel ?? 'GRADED LOOK',
       aspectRatio: 9 / 12,
+      afterColorFilter: _gradeState.toColorFilter(),
     );
   }
 }
@@ -529,4 +543,142 @@ class _ProjectCardState extends State<_ProjectCard> {
       ),
     );
   }
+}
+
+/// Minimal DaVinci Resolve inspired Lift / Gamma / Gain color wheels strip.
+class _ResolveColorWheelsRow extends StatelessWidget {
+  const _ResolveColorWheelsRow();
+
+  @override
+  Widget build(BuildContext context) {
+    final wheels = [
+      ('LIFT', const Offset(-0.22, 0.2), const Color(0xFF38BDF8)),
+      ('GAMMA', const Offset(0.16, -0.1), const Color(0xFFF59E0B)),
+      ('GAIN', const Offset(0.24, -0.18), AppColors.accent),
+    ];
+
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 18, vertical: 14),
+      decoration: BoxDecoration(
+        color: AppColors.bg,
+        border: Border.all(color: AppColors.border, width: 1),
+      ),
+      child: Wrap(
+        spacing: 24,
+        runSpacing: 14,
+        crossAxisAlignment: WrapCrossAlignment.center,
+        children: [
+          for (final w in wheels)
+            Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                CustomPaint(
+                  size: const Size(38, 38),
+                  painter: _MiniColorWheelPainter(
+                    dotOffset: w.$2,
+                    tint: w.$3,
+                  ),
+                ),
+                const SizedBox(width: 10),
+                Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      w.$1,
+                      style: const TextStyle(
+                        fontFamily: AppTheme.monoFont,
+                        fontSize: 10,
+                        fontWeight: FontWeight.w600,
+                        letterSpacing: 1.6,
+                        color: AppColors.textPrimary,
+                      ),
+                    ),
+                    const SizedBox(height: 2),
+                    Text(
+                      'NODE 0${wheels.indexOf(w) + 1}',
+                      style: const TextStyle(
+                        fontFamily: AppTheme.monoFont,
+                        fontSize: 9,
+                        letterSpacing: 1.2,
+                        color: AppColors.textMuted,
+                      ),
+                    ),
+                  ],
+                ),
+              ],
+            ),
+        ],
+      ),
+    );
+  }
+}
+
+class _MiniColorWheelPainter extends CustomPainter {
+  final Offset dotOffset;
+  final Color tint;
+
+  _MiniColorWheelPainter({required this.dotOffset, required this.tint});
+
+  @override
+  void paint(Canvas canvas, Size size) {
+    final center = Offset(size.width / 2, size.height / 2);
+    final radius = size.width / 2 - 2;
+
+    // Outer subtle ring (DaVinci panel style)
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..color = AppColors.surfaceElevated
+        ..style = PaintingStyle.fill,
+    );
+    canvas.drawCircle(
+      center,
+      radius,
+      Paint()
+        ..shader = SweepGradient(
+          colors: [
+            const Color(0xFFFF4D42).withValues(alpha: 0.55),
+            const Color(0xFFF59E0B).withValues(alpha: 0.45),
+            const Color(0xFF10B981).withValues(alpha: 0.45),
+            const Color(0xFF38BDF8).withValues(alpha: 0.55),
+            const Color(0xFFA855F7).withValues(alpha: 0.45),
+            const Color(0xFFFF4D42).withValues(alpha: 0.55),
+          ],
+        ).createShader(Rect.fromCircle(center: center, radius: radius))
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 2.0,
+    );
+
+    // Subtle crosshair
+    final crossPaint = Paint()
+      ..color = AppColors.border
+      ..strokeWidth = 0.8;
+    canvas.drawLine(
+      Offset(center.dx - radius + 5, center.dy),
+      Offset(center.dx + radius - 5, center.dy),
+      crossPaint,
+    );
+    canvas.drawLine(
+      Offset(center.dx, center.dy - radius + 5),
+      Offset(center.dx, center.dy + radius - 5),
+      crossPaint,
+    );
+
+    // Balance point dot
+    final dot = center + Offset(dotOffset.dx * radius, dotOffset.dy * radius);
+    canvas.drawCircle(dot, 3.2, Paint()..color = tint);
+    canvas.drawCircle(
+      dot,
+      3.2,
+      Paint()
+        ..color = AppColors.textPrimary
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 0.8,
+    );
+  }
+
+  @override
+  bool shouldRepaint(_MiniColorWheelPainter oldDelegate) =>
+      oldDelegate.dotOffset != dotOffset || oldDelegate.tint != tint;
 }

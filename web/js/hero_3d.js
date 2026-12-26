@@ -3,7 +3,7 @@
  *
  * - Full-bleed responsive sizing via ResizeObserver + window resize
  * - Continuous smooth 3D orbital spin around the metallic centerpiece
- * - Hover any 3D floating screen -> highlights in electric lime (#C6FF3D),
+ * - Hover any 3D floating screen -> highlights in DaVinci playhead red (#FF4D42),
  *   scales up, slows orbit, and PLAYS the real video live via VideoTexture!
  * - Move cursor away -> pauses video immediately (max 1 video playing at once)
  * - Works over Flutter CanvasKit via direct setPointer(nx, ny) raycasting
@@ -38,14 +38,14 @@
       const ctx = c.getContext('2d');
       ctx.clearRect(0, 0, c.width, c.height);
 
-      ctx.fillStyle = 'rgba(8, 8, 8, 0.78)';
+      ctx.fillStyle = 'rgba(20, 20, 23, 0.82)';
       ctx.fillRect(10, 14, c.width - 20, c.height - 28);
 
-      ctx.strokeStyle = accent ? 'rgba(198,255,61,0.9)' : 'rgba(242,240,234,0.35)';
+      ctx.strokeStyle = accent ? 'rgba(255,77,66,0.92)' : 'rgba(240,240,242,0.35)';
       ctx.lineWidth = 2.5;
       ctx.strokeRect(10, 14, c.width - 20, c.height - 28);
 
-      ctx.fillStyle = accent ? '#C6FF3D' : '#F2F0EA';
+      ctx.fillStyle = accent ? '#FF4D42' : '#F0F0F2';
       ctx.font = '700 30px "Space Grotesk", "Inter", sans-serif';
       ctx.fillText(title, 28, 62);
 
@@ -73,7 +73,7 @@
       const reduced = prefersReducedMotion();
 
       const scene = new THREE.Scene();
-      scene.fog = new THREE.FogExp2(0x080808, isCompact ? 0.042 : 0.024);
+      scene.fog = new THREE.FogExp2(0x141417, isCompact ? 0.042 : 0.024);
 
       function getSize() {
         const rect = container.getBoundingClientRect();
@@ -95,7 +95,7 @@
       });
       renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, isCompact ? 1.5 : 2));
       renderer.setSize(initSize.w, initSize.h, false);
-      renderer.setClearColor(0x080808, 0);
+      renderer.setClearColor(0x141417, 0);
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
       renderer.toneMappingExposure = 1.22;
 
@@ -116,18 +116,18 @@
       container.appendChild(canvas);
 
       // Atmospheric studio lighting
-      const ambient = new THREE.AmbientLight(0xf2f0ea, 0.58);
+      const ambient = new THREE.AmbientLight(0xf0f0f2, 0.58);
       scene.add(ambient);
 
       const keyLight = new THREE.DirectionalLight(0xffffff, 1.55);
       keyLight.position.set(5, 7, 10);
       scene.add(keyLight);
 
-      const limeRim = new THREE.PointLight(0xc6ff3d, isCompact ? 3.2 : 4.5, 28);
+      const limeRim = new THREE.PointLight(0xff4d42, isCompact ? 3.2 : 4.5, 28);
       limeRim.position.set(2.5, 1.8, 5.5);
       scene.add(limeRim);
 
-      const coolFill = new THREE.PointLight(0xa4b0c2, 2.0, 24);
+      const coolFill = new THREE.PointLight(0x38bdf8, 2.4, 26);
       coolFill.position.set(6.5, -2.5, 3.5);
       scene.add(coolFill);
 
@@ -144,12 +144,12 @@
         roughness: 0.16,
       });
       const darkMetalMat = new THREE.MeshStandardMaterial({
-        color: 0x262624,
+        color: 0x22222a,
         metalness: 0.85,
         roughness: 0.3,
       });
       const limeWireMat = new THREE.MeshBasicMaterial({
-        color: 0xc6ff3d,
+        color: 0xff4d42,
         wireframe: true,
         transparent: true,
         opacity: 0.28,
@@ -291,10 +291,10 @@
         frameMesh.position.z = -0.05;
         group.add(frameMesh);
 
-        // Edge highlight outline (lights up electric lime on hover!)
+        // Edge highlight outline (lights up DaVinci playhead red on hover!)
         const edges = new THREE.EdgesGeometry(frameGeo);
         const edgeMat = new THREE.LineBasicMaterial({
-          color: cfg.accent ? 0xc6ff3d : 0x6f6f6a,
+          color: cfg.accent ? 0xff4d42 : 0x6f6f7a,
           transparent: true,
           opacity: cfg.accent ? 0.9 : 0.55,
         });
@@ -339,9 +339,9 @@
         videoTex.minFilter = THREE.LinearFilter;
         videoTex.magFilter = THREE.LinearFilter;
 
-        // Subtle "LIVE" lime indicator dot on top-left corner (glows bright on hover)
+        // Subtle "LIVE" playhead red indicator bar on top-left corner (glows bright on hover)
         const recDotMat = new THREE.MeshBasicMaterial({
-          color: 0xc6ff3d,
+          color: 0xff4d42,
           transparent: true,
           opacity: cfg.accent ? 0.95 : 0.0,
         });
@@ -404,15 +404,15 @@
       const pGeo = new THREE.BufferGeometry();
       pGeo.setAttribute('position', new THREE.BufferAttribute(pPos, 3));
       const pMat = new THREE.PointsMaterial({
-        color: 0xc6ff3d,
+        color: 0xff4d42,
         size: isCompact ? 0.048 : 0.042,
         transparent: true,
-        opacity: 0.48,
+        opacity: 0.45,
       });
       const particles = new THREE.Points(pGeo, pMat);
       world.add(particles);
 
-      const grid = new THREE.GridHelper(32, 32, 0x2e2e2a, 0x181816);
+      const grid = new THREE.GridHelper(32, 32, 0x383844, 0x22222a);
       grid.position.y = -4.2;
       grid.material.transparent = true;
       grid.material.opacity = 0.38;
@@ -446,7 +446,7 @@
         }
         u.screenMat.map = u.thumbTex;
         u.screenMat.needsUpdate = true;
-        u.edgeMat.color.setHex(u.accent ? 0xc6ff3d : 0x6f6f6a);
+        u.edgeMat.color.setHex(u.accent ? 0xff4d42 : 0x6f6f7a);
         u.edgeMat.opacity = u.accent ? 0.9 : 0.55;
         u.recDotMat.opacity = u.accent ? 0.95 : 0.0;
         u.targetScale = 1.0;
@@ -455,7 +455,7 @@
       function playScreen(group) {
         if (!group) return;
         const u = group.userData;
-        u.edgeMat.color.setHex(0xc6ff3d);
+        u.edgeMat.color.setHex(0xff4d42);
         u.edgeMat.opacity = 1.0;
         u.recDotMat.opacity = 1.0;
         u.targetScale = 1.12;

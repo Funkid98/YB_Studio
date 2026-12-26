@@ -78,7 +78,7 @@ class _WebVideoViewState extends State<_WebVideoView> {
         ..width = '100%'
         ..height = '100%'
         ..objectFit = 'contain'
-        ..backgroundColor = '#080808'
+        ..backgroundColor = '#141417'
         ..display = 'block'
         ..outline = 'none'
         ..userSelect = 'none';

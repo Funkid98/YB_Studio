@@ -1,18 +1,18 @@
 import 'package:flutter/material.dart';
 
-/// Core visual identity constants for Youssef Borcheni's portfolio.
+/// Core visual identity constants — DaVinci Resolve inspired studio theme.
 class AppColors {
   AppColors._();
 
-  static const Color bg = Color(0xFF080808); // Deep black
-  static const Color surface = Color(0xFF151515); // Charcoal
-  static const Color surfaceElevated = Color(0xFF1D1D1C);
-  static const Color textPrimary = Color(0xFFF2F0EA); // Off-white
-  static const Color textSecondary = Color(0xFF9C9A93);
-  static const Color textMuted = Color(0xFF666560);
-  static const Color accent = Color(0xFFC6FF3D); // Electric lime
-  static const Color border = Color(0xFF262624);
-  static const Color metallic = Color(0xFF8E8E8A);
+  static const Color bg = Color(0xFF141417); // Resolve timeline canvas
+  static const Color surface = Color(0xFF1F1F24); // Resolve panel grey
+  static const Color surfaceElevated = Color(0xFF282830); // Active track / node
+  static const Color textPrimary = Color(0xFFF0F0F2); // Clean studio white
+  static const Color textSecondary = Color(0xFFA0A0AC); // Muted panel label
+  static const Color textMuted = Color(0xFF6E6E7A); // Subtle timecode grey
+  static const Color accent = Color(0xFFFF4D42); // DaVinci playhead red
+  static const Color border = Color(0xFF32323B); // Crisp 1px panel divider
+  static const Color metallic = Color(0xFF8E929B); // Cool slate metallic
   static const Color danger = Color(0xFFFF4D4D);
 }
 

@@ -165,6 +165,7 @@ class _PortfolioHomeShellState extends State<PortfolioHomeShell> {
                   accentBackground: false,
                   items: [
                     'DAVINCI RESOLVE',
+                    'ADOBE PREMIERE PRO',
                     'BLACKMAGIC CAMERA',
                     'RHYTHM',
                     'EMOTION',

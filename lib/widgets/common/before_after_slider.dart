@@ -9,6 +9,7 @@ class BeforeAfterSlider extends StatefulWidget {
   final String beforeLabel;
   final String afterLabel;
   final double aspectRatio;
+  final ColorFilter? afterColorFilter;
 
   const BeforeAfterSlider({
     super.key,
@@ -17,6 +18,7 @@ class BeforeAfterSlider extends StatefulWidget {
     this.beforeLabel = 'RAW LOG',
     this.afterLabel = 'GRADED LOOK',
     this.aspectRatio = 9 / 12,
+    this.afterColorFilter,
   });
 
   @override
@@ -62,12 +64,21 @@ class _BeforeAfterSliderState extends State<BeforeAfterSlider> {
                 child: Stack(
                   fit: StackFit.expand,
                   children: [
-                    // AFTER (Graded) — full base layer
-                    Image.asset(
-                      widget.afterAsset,
-                      fit: BoxFit.cover,
-                      filterQuality: FilterQuality.medium,
-                    ),
+                    // AFTER (Graded) — full base layer (supports live Resolve Node ColorFilter!)
+                    widget.afterColorFilter != null
+                        ? ColorFiltered(
+                            colorFilter: widget.afterColorFilter!,
+                            child: Image.asset(
+                              widget.afterAsset,
+                              fit: BoxFit.cover,
+                              filterQuality: FilterQuality.medium,
+                            ),
+                          )
+                        : Image.asset(
+                            widget.afterAsset,
+                            fit: BoxFit.cover,
+                            filterQuality: FilterQuality.medium,
+                          ),
 
                     // BEFORE (Raw Log) — clipped left portion
                     ClipRect(

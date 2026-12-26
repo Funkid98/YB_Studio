@@ -96,6 +96,7 @@ class AppConstants {
 
   static const List<String> software = [
     'DaVinci Resolve',
+    'Adobe Premiere Pro',
     'Blackmagic Camera',
   ];
 
