@@ -81,7 +81,7 @@ const List<ProjectItem> portfolioProjects = [
   ProjectItem(
     id: 'fastcut-motion-trials',
     indexCode: '04',
-    title: 'FASTCUT — MOTION TRIALS',
+    title: 'FASTCUT — MOTION TRAILS',
     subtitle: 'Rhythm & Transition Study',
     category: ProjectCategory.socialMedia,
     thumbnailAsset: 'assets/thumbnails/fastcut.jpg',
