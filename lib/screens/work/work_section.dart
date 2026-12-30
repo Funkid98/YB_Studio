@@ -246,7 +246,7 @@ class _WorkSectionState extends State<WorkSection> {
       afterAsset: activeComp.afterImageAsset!,
       beforeLabel: activeComp.beforeLabel ?? 'RAW LOG',
       afterLabel: activeComp.afterLabel ?? 'GRADED LOOK',
-      aspectRatio: 9 / 12,
+      aspectRatio: activeComp.isPortrait ? 9 / 12 : 16 / 10,
       afterColorFilter: _gradeState.toColorFilter(),
     );
   }

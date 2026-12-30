@@ -129,7 +129,8 @@ enum ProjectCategory {
   commercials('COMMERCIALS', '01'),
   colorGrading('COLOR GRADING', '02'),
   socialMedia('SOCIAL MEDIA CONTENT', '03'),
-  documentaries('DOCUMENTARIES', '04');
+  documentaries('DOCUMENTARIES', '04'),
+  soundDesign('SOUND DESIGN', '05');
 
   final String label;
   final String code;

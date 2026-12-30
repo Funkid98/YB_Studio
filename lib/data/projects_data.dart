@@ -201,6 +201,52 @@ const List<ProjectItem> portfolioProjects = [
     softwareUsed: ['DaVinci Resolve', 'Blackmagic Camera'],
     tags: ['INSTAGRAM REEL', 'OUTDOOR', 'VERTICAL CUT'],
   ),
+
+  // ── 10: Mountain Color Correction (Color Grading) ─────────────────────────
+  ProjectItem(
+    id: 'mountain-color-correction',
+    indexCode: '10',
+    title: 'MOUNTAIN COLOR CORRECTION',
+    subtitle: 'Raw Log to Alpine Cinema',
+    category: ProjectCategory.colorGrading,
+    thumbnailAsset: 'assets/thumbnails/mountain_after.jpg',
+    videoUrl: 'assets/videos/mountain_grade.mp4',
+    duration: '00:21',
+    aspectRatioLabel: '16:9 WIDESCREEN',
+    isPortrait: false,
+    featured: true,
+    description:
+        'A landscape color correction and grading showcase transforming flat, desaturated mountain log footage into a rich alpine look with deep pine greens, crisp snow highlights, and a balanced teal sky.',
+    editingApproach:
+        'Normalized exposure and recovered sky/snow highlight roll-off first, then shaped contrast and introduced cool-teal depth in the skies while enriching natural greens and earthy foliage tones.',
+    softwareUsed: ['DaVinci Resolve'],
+    tags: ['COLOR CORRECTION', 'LANDSCAPE', 'LOG TO REC.709'],
+    beforeImageAsset: 'assets/thumbnails/mountain_before.jpg',
+    afterImageAsset: 'assets/thumbnails/mountain_after.jpg',
+    beforeLabel: 'RAW LOG',
+    afterLabel: 'GRADED LOOK',
+  ),
+
+  // ── 11: Wedding Sound Design (Sound Design) ───────────────────────────────
+  ProjectItem(
+    id: 'wedding-sound-design',
+    indexCode: '11',
+    title: 'WEDDING SOUND DESIGN',
+    subtitle: 'Music & Audio Mix for Wedding Film',
+    category: ProjectCategory.soundDesign,
+    thumbnailAsset: 'assets/thumbnails/wedding_sound.jpg',
+    videoUrl: 'assets/videos/wedding_sound.mp4',
+    duration: '00:47',
+    aspectRatioLabel: '16:9 WIDESCREEN',
+    isPortrait: false,
+    featured: true,
+    description:
+        'A custom sound design and music mix crafted specifically for a wedding video. Layered emotional musical pacing with subtle risers, tonal textures, and clean mastering to elevate the story.',
+    editingApproach:
+        'Focused on dynamic build-ups, warm frequency balance, and smooth transitions between emotional beats so the audio supports cinematic wedding visuals without overpowering dialogue.',
+    softwareUsed: ['DaVinci Resolve', 'Adobe Premiere Pro'],
+    tags: ['SOUND DESIGN', 'WEDDING MUSIC', 'AUDIO MIX'],
+  ),
 ];
 
 List<ProjectItem> projectsByCategory(ProjectCategory? category) {
